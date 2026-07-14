@@ -1,0 +1,487 @@
+<style>
+  :root{
+    --wood-dark:#5b3e2b;
+    --wood:#7a5236;
+    --board-tan:#c9a877;
+    --cream:#faf3e6;
+    --ink:#3a2a1d;
+    --note-yellow:#ffe08a;
+    --note-pink:#ffb4b4;
+    --note-mint:#a8e6cf;
+    --note-sky:#a6d8ff;
+    --note-peach:#ffcda3;
+    --pin:#c0392b;
+    --shadow: rgba(0,0,0,0.25);
+  }
+
+  *{box-sizing:border-box;}
+
+  .app{
+    font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    min-height: 100%;
+    border-radius: 18px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* HEADER */
+  .header{
+    background: linear-gradient(135deg, var(--wood-dark), var(--wood));
+    padding: 22px 24px 20px;
+    color: #fff2df;
+    position: relative;
+  }
+  .header::after{
+    content:"";
+    position:absolute; left:0; right:0; bottom:-10px; height:10px;
+    background: repeating-linear-gradient(90deg, var(--wood-dark) 0 18px, var(--wood) 18px 36px);
+    opacity:0.5;
+  }
+  .eyebrow{
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.75;
+    margin: 0 0 4px;
+    font-weight: 600;
+  }
+  .title{
+    margin: 0;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+  .title em{
+    font-style: normal;
+    color: var(--note-yellow);
+  }
+
+  /* TABS */
+  .tabs{
+    display:flex;
+    gap:8px;
+    margin-top:16px;
+  }
+  .tab-btn{
+    flex:1;
+    padding:10px 8px;
+    border-radius: 999px;
+    border: 2px solid rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.08);
+    color:#fff2df;
+    font-weight:700;
+    font-size:13px;
+    cursor:pointer;
+    transition: all .2s ease;
+  }
+  .tab-btn.active{
+    background: var(--note-yellow);
+    color: var(--wood-dark);
+    border-color: var(--note-yellow);
+  }
+
+  /* BODY WRAP */
+  .body-wrap{
+    padding: 20px;
+    min-height: 420px;
+  }
+
+  /* FORM VIEW */
+  .form-card{
+    background: #fff;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 6px 18px var(--shadow);
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  .form-card label{
+    display:block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--wood-dark);
+  }
+  .form-card input[type=text]{
+    width:100%;
+    padding: 11px 12px;
+    border-radius: 10px;
+    border: 2px solid #e7dcc8;
+    font-size: 15px;
+    margin-bottom: 14px;
+    font-family: inherit;
+  }
+  .form-card input[type=text]:focus{
+    outline: none;
+    border-color: var(--wood);
+  }
+  .sentence-row{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex-wrap: wrap;
+    background: var(--cream);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 16px;
+  }
+  .sentence-fixed{
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--wood-dark);
+    white-space: nowrap;
+  }
+  .sentence-row input{
+    flex:1;
+    min-width: 140px;
+    border: none;
+    border-bottom: 2px dashed var(--wood);
+    background: transparent;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 4px 2px;
+    font-family: inherit;
+    color: var(--ink);
+  }
+  .sentence-row input:focus{ outline:none; }
+
+  .submit-btn{
+    width:100%;
+    padding: 13px;
+    border-radius: 999px;
+    border: none;
+    background: var(--pin);
+    color: #fff;
+    font-weight: 800;
+    font-size: 15px;
+    cursor: pointer;
+    transition: transform .12s ease, background .2s ease;
+  }
+  .submit-btn:hover{ transform: translateY(-1px); background:#a83326; }
+  .submit-btn:disabled{ opacity:0.6; cursor:not-allowed; transform:none; }
+
+  .status-msg{
+    text-align:center;
+    font-size: 13px;
+    margin-top: 12px;
+    min-height: 18px;
+    font-weight:600;
+  }
+  .status-msg.ok{ color:#2e7d32; }
+  .status-msg.err{ color:#c0392b; }
+
+  .hint{
+    text-align:center;
+    font-size: 12px;
+    color: #8a7860;
+    margin-top: 14px;
+  }
+
+  /* BOARD VIEW */
+  .board-toolbar{
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+    margin-bottom: 14px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .count-pill{
+    background: var(--wood-dark);
+    color:#fff2df;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .reset-btn{
+    background: none;
+    border: 1.5px solid #b79b6f;
+    color: #7a5236;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .reset-btn:hover{ background: #efe2c8; }
+
+  .board{
+    background: var(--board-tan);
+    border-radius: 14px;
+    padding: 22px 18px;
+    min-height: 320px;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(0,0,0,0.05) 0 2px, transparent 2px 34px),
+      repeating-linear-gradient(90deg, rgba(0,0,0,0.04) 0 2px, transparent 2px 34px);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-content: flex-start;
+    justify-content: center;
+    position: relative;
+  }
+
+  .empty-board{
+    width: 100%;
+    text-align:center;
+    color: #5b4321;
+    font-weight: 700;
+    padding: 60px 20px;
+    opacity: 0.75;
+  }
+
+  .sticky{
+    width: 150px;
+    min-height: 130px;
+    padding: 16px 12px 12px;
+    border-radius: 4px;
+    box-shadow: 3px 6px 10px var(--shadow);
+    position: relative;
+    font-size: 13.5px;
+    line-height: 1.4;
+    font-weight: 600;
+    color: #33291b;
+    word-wrap: break-word;
+    animation: pop .35s ease;
+    transform-origin: center top;
+  }
+  @keyframes pop{
+    0%{ transform: scale(0.4) rotate(0deg); opacity:0; }
+    100%{ opacity:1; }
+  }
+  .sticky::before{
+    content:"";
+    position:absolute;
+    top: -7px; left: 50%;
+    transform: translateX(-50%);
+    width: 14px; height:14px;
+    background: var(--pin);
+    border-radius: 50%;
+    box-shadow: 0 2px 3px rgba(0,0,0,0.4);
+  }
+  .sticky .lead{
+    display:block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    opacity: 0.6;
+    margin-bottom: 4px;
+    font-weight: 800;
+  }
+  .sticky .name{
+    display:block;
+    margin-top: 10px;
+    font-size: 11.5px;
+    font-weight: 800;
+    opacity: 0.7;
+    text-align: right;
+  }
+
+  .sticky.c0{ background: var(--note-yellow); }
+  .sticky.c1{ background: var(--note-pink); }
+  .sticky.c2{ background: var(--note-mint); }
+  .sticky.c3{ background: var(--note-sky); }
+  .sticky.c4{ background: var(--note-peach); }
+
+  .sticky.r0{ transform: rotate(-4deg); }
+  .sticky.r1{ transform: rotate(3deg); }
+  .sticky.r2{ transform: rotate(-2deg); }
+  .sticky.r3{ transform: rotate(5deg); }
+  .sticky.r4{ transform: rotate(1deg); }
+
+  @media (max-width: 420px){
+    .sticky{ width: 45%; }
+    .sentence-fixed{ font-size: 13px; }
+  }
+</style>
+
+<div class="app">
+  <div class="header">
+    <p class="eyebrow">Refleksi Kelas</p>
+    <h1 class="title">Mulai hari ini saya akan <em>...</em></h1>
+    <div class="tabs">
+      <button class="tab-btn active" id="tabFormBtn" onclick="switchTab('form')">✍️ Tulis Refleksi</button>
+      <button class="tab-btn" id="tabBoardBtn" onclick="switchTab('board')">📌 Papan Kelas</button>
+    </div>
+  </div>
+
+  <div class="body-wrap">
+    <!-- FORM VIEW -->
+    <div id="formView">
+      <div class="form-card">
+        <label for="nameInput">Nama <span style="color:var(--pin);">*wajib diisi</span></label>
+        <input type="text" id="nameInput" placeholder="Nama kamu..." maxlength="30" required />
+
+        <label>Lengkapi kalimatnya</label>
+        <div class="sentence-row">
+          <span class="sentence-fixed">Mulai hari ini saya akan</span>
+          <input type="text" id="answerInput" placeholder="..." maxlength="80" />
+        </div>
+
+        <button class="submit-btn" id="submitBtn" onclick="submitReflection()">Tempel di Papan 📌</button>
+        <div class="status-msg" id="statusMsg"></div>
+      </div>
+      <p class="hint">Jawabanmu akan langsung muncul di tab "Papan Kelas" ✨</p>
+    </div>
+
+    <!-- BOARD VIEW -->
+    <div id="boardView" style="display:none;">
+      <div class="board-toolbar">
+        <span class="count-pill" id="countPill">0 refleksi</span>
+        <button class="reset-btn" onclick="resetBoard()">🗑 Bersihkan Papan</button>
+      </div>
+      <div class="board" id="board">
+        <div class="empty-board" id="emptyMsg">Papan masih kosong. Ayo jadi yang pertama menulis refleksi!</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  let currentTab = 'form';
+  let pollTimer = null;
+
+  function switchTab(tab){
+    currentTab = tab;
+    document.getElementById('formView').style.display = tab === 'form' ? 'block' : 'none';
+    document.getElementById('boardView').style.display = tab === 'board' ? 'block' : 'none';
+    document.getElementById('tabFormBtn').classList.toggle('active', tab === 'form');
+    document.getElementById('tabBoardBtn').classList.toggle('active', tab === 'board');
+
+    if(tab === 'board'){
+      loadBoard();
+      if(!pollTimer){
+        pollTimer = setInterval(loadBoard, 4000);
+      }
+    } else {
+      if(pollTimer){ clearInterval(pollTimer); pollTimer = null; }
+    }
+  }
+
+  async function submitReflection(){
+    const nameEl = document.getElementById('nameInput');
+    const answerEl = document.getElementById('answerInput');
+    const btn = document.getElementById('submitBtn');
+    const statusEl = document.getElementById('statusMsg');
+
+    const name = nameEl.value.trim();
+    const answer = answerEl.value.trim();
+
+    statusEl.textContent = '';
+    statusEl.className = 'status-msg';
+
+    if(!name){
+      statusEl.textContent = 'Nama wajib diisi ya sebelum ditempel.';
+      statusEl.classList.add('err');
+      nameEl.focus();
+      return;
+    }
+
+    if(!answer){
+      statusEl.textContent = 'Yuk isi dulu jawabanmu sebelum ditempel.';
+      statusEl.classList.add('err');
+      answerEl.focus();
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Menempel...';
+
+    const key = 'entry:' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+    const value = JSON.stringify({
+      name: name,
+      text: answer,
+      ts: Date.now()
+    });
+
+    try{
+      const result = await window.storage.set(key, value, true);
+      if(!result){
+        throw new Error('Gagal menyimpan');
+      }
+      statusEl.textContent = 'Berhasil ditempel di papan! 🎉';
+      statusEl.classList.add('ok');
+      answerEl.value = '';
+    }catch(err){
+      statusEl.textContent = 'Ups, gagal menyimpan. Coba lagi ya.';
+      statusEl.classList.add('err');
+    }finally{
+      btn.disabled = false;
+      btn.textContent = 'Tempel di Papan 📌';
+    }
+  }
+
+  async function loadBoard(){
+    const boardEl = document.getElementById('board');
+    const countPill = document.getElementById('countPill');
+
+    try{
+      const listResult = await window.storage.list('entry:', true);
+      const keys = (listResult && listResult.keys) ? listResult.keys : [];
+
+      if(keys.length === 0){
+        boardEl.innerHTML = '<div class="empty-board" id="emptyMsg">Papan masih kosong. Ayo jadi yang pertama menulis refleksi!</div>';
+        countPill.textContent = '0 refleksi';
+        return;
+      }
+
+      const entries = [];
+      for(const k of keys){
+        try{
+          const r = await window.storage.get(k, true);
+          if(r && r.value){
+            const parsed = JSON.parse(r.value);
+            entries.push(parsed);
+          }
+        }catch(e){ /* skip missing/broken entries */ }
+      }
+
+      entries.sort((a,b) => (b.ts||0) - (a.ts||0));
+      countPill.textContent = entries.length + ' refleksi';
+
+      boardEl.innerHTML = entries.map((e, i) => {
+        const colorClass = 'c' + (i % 5);
+        const rotClass = 'r' + (i % 5);
+        const safeText = escapeHtml(e.text);
+        const safeName = escapeHtml(e.name || 'Tanpa nama');
+        return '<div class="sticky ' + colorClass + ' ' + rotClass + '">' +
+          '<span class="lead">Saya akan</span>' +
+          safeText +
+          '<span class="name">— ' + safeName + '</span>' +
+          '</div>';
+      }).join('');
+    }catch(err){
+      boardEl.innerHTML = '<div class="empty-board">Gagal memuat papan. Coba muat ulang.</div>';
+    }
+  }
+
+  function escapeHtml(str){
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  async function resetBoard(){
+    if(!confirm('Yakin ingin menghapus semua refleksi di papan? Tindakan ini tidak bisa dibatalkan.')){
+      return;
+    }
+    try{
+      const listResult = await window.storage.list('entry:', true);
+      const keys = (listResult && listResult.keys) ? listResult.keys : [];
+      for(const k of keys){
+        await window.storage.delete(k, true);
+      }
+      loadBoard();
+    }catch(err){
+      alert('Gagal membersihkan papan. Coba lagi.');
+    }
+  }
+
+  // Enter key submits from answer field
+  document.getElementById('answerInput').addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ submitReflection(); }
+  });
+</script>
